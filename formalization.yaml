@@ -1,0 +1,148 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Spherical Soft-Packing Energy Limit in the Orthoplex-Bound Range (Zlatanov Conjecture 1)
+  description: >-
+    Lean 4.35.0 formalization of the asymptotic minimum Gaussian soft-packing energy
+    lim_{t -> +inf} V_t(n + k, n) = 4 k (k - 1) for n + k unit vectors in R^n across the full
+    orthoplex-bound range 2 <= k <= n, proving Conjecture 1 (Eq. 92) of Nikola Zlatanov
+    (arXiv:2608.25805v1) for every n >= 4 and 3 <= k <= n - 1. The two compared theorems in
+    Challenge.lean establish: (1) zlatanov_conjecture_1 for all n >= 4 and 3 <= k <= n - 1; and
+    (2) orthoplex_soft_packing_limit across the full range 2 <= k <= n, uniformly recovering both
+    endpoints k = 2 and k = n. Internally in Solution modules, SphericalSoftPacking/GramEnergy.lean
+    also proves a supporting convex-kernel Gram energy inequality used in the proof development;
+    it is retained as an auxiliary module rather than an advertised compared result. In
+    arXiv:2608.25805v1, Theorem 2 identifies the optimal high-SNR AWGN spherical-code leading
+    error coefficient K*_{n+k, n} with this soft-packing limit under t = n gamma / 4; the Lean
+    theorems directly prove the soft-packing energy limit, while the AWGN error-probability
+    reduction remains Theorem 2 of Zlatanov v1. Zlatanov proved both endpoints (k = 2 and k = n)
+    and the multiscale upper-bound construction for 2 <= k < n; Xiaojian Zeng gave an unformalized
+    proof of the single smallest intermediate case (n, k) = (4, 3). Novelty of the full
+    intermediate-range lower bound (especially the rank-drop regime 3 <= k <= n - 2 starting at
+    (5, 3)) is stated relative to cited public sources checked on 2026-11-30 and left open
+    globally.
+  authors:
+  - tomato414941
+  license: MIT
+  responsible_maintainers:
+  - tomato414941
+classification:
+  arxiv:
+  - cs.IT
+  - math.MG
+  - math.OC
+  msc2020:
+  - 52C17
+  - 94B65
+  - 52A40
+sources:
+- title: >-
+    Asymptotic converse for Gaussian spherical soft-packing energy in the orthoplex-bound range
+    (resolving Zlatanov Conjecture 1 for all n >= 4 and 3 <= k <= n - 1)
+  type: original-proof
+  relationship: other
+  note: >-
+    Original proof of the general intermediate-range lower bound (3 <= k <= n - 1, including the
+    rank-drop regime 3 <= k <= n - 2) via elementary Z-matrix balanced-component decomposition,
+    delta-perturbed cross-cut log inequality, Gordan separation, adjoint dimension boosting, and
+    vertex peeling. Both endpoints (k = 2, k = n) and the multiscale upper-bound family
+    (2 <= k < n) follow Zlatanov (arXiv:2608.25805v1).
+- title: >-
+    Beyond Minimum Distance: The Optimal Leading Coefficient in the High-SNR Error-Probability
+    Expansion for AWGN Spherical Codes
+  authors:
+  - Nikola Zlatanov
+  year: 2026
+  location: https://arxiv.org/abs/2608.25805v1
+  type: paper
+  relationship: background
+  note: >-
+    Poses Conjecture 1 (Eq. 92) for 3 <= k <= n - 1, proves Theorem 2 (AWGN error-probability
+    reduction to the Gaussian soft-packing energy limit under t = n gamma / 4), proves the
+    endpoints k = 2 and k = n (and finite-t k = n in Theorem 4, Eq. 78), and constructs the
+    multiscale upper-bound family for 2 <= k < n.
+- title: AI-Has-Taste BigWIN2 BW2-B40-P04 note on Zlatanov Conjecture 1 case (n, k) = (4, 3)
+  authors:
+  - Xiaojian Zeng
+  year: 2026
+  location: https://github.com/ArtificialZeng/AI-Has-Taste
+  type: other
+  relationship: background
+  note: >-
+    Unformalized September 2026 LaTeX/PDF proof (reproducible_source_code/BigWIN2/BW2-B40-P04) of
+    the single smallest intermediate case (n, k) = (4, 3) giving K*_{7, 4} = 24. The full-rank
+    mechanism extends to k = n - 1 but does not cover the rank-drop regime 3 <= k <= n - 2
+    starting at (n, k) = (5, 3).
+related_formalizations:
+- id: https://github.com/tomato414941/truth-mines/tree/8d7a88029169339bd9ba112b90cd84ccedefecaf/TruthMines/SphericalSoftPacking
+  relationship: upstream development
+  note: >-
+    Initial Lean 4.33.1 formalization in the truth-mines repository from which this standalone
+    Lean 4.35.0 module-system package was extracted and adapted for Palomar Comparator
+    verification.
+status:
+  scope: >-
+    Complete sorry-free Lean 4.35.0 formalization of the two compared theorems in Challenge.lean
+    using only standard axioms [propext, Classical.choice, Quot.sound]. Covers all n >= 4,
+    3 <= k <= n - 1 (zlatanov_conjecture_1) and the full orthoplex-bound range 2 <= k <= n
+    (orthoplex_soft_packing_limit). Does not formalize the AWGN maximum-likelihood
+    error-probability reduction of Zlatanov Theorem 2 or finite-t lower bounds for 2 <= k < n.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini 4 Neon
+    - GPT-6.2-Sol
+    framework: Antigravity and Codex coding agents
+    tool_setup: >-
+      AI-assisted proof construction, Lean 4 formalization, port to Lean 4.35.0 module syntax, and
+      cross-model source-alignment verification under human supervision.
+  notes: >-
+    Initial proof development and Lean 4.33.1 formalization were produced by Gemini 4 Neon
+    (Antigravity) under supervision of tomato414941, independently audited against arXiv:2608.25805v1
+    by GPT-6.2-Sol (Codex), reviewed for packaging scope by Claude Code (Fable 5.2), and packaged
+    for Lean 4.35.0 with Palomar Comparator and NanoDa mechanical preflight checks.
+fidelity:
+  divergences: >-
+    The Lean definitions softPackingEnergy and minSoftPackingEnergy match Zlatanov's zero-centered
+    Gaussian soft-packing energy G_gamma (arXiv:2608.25805v1 Eq. 27, 30, 35, 66, 92) under
+    t = n gamma / 4 over all M (M - 1) ordered off-diagonal pairs of unit vectors in R^n. The
+    identification of the high-SNR AWGN maximum-likelihood error-probability leading coefficient
+    K*_{n+k, n} with lim_{t -> +inf} minSoftPackingEnergy (n + k) n t is Theorem 2 of Zlatanov v1
+    and is not formalized in this repository.
+review:
+  status: agent-reviewed
+  reviewers:
+  - tomato414941
+  - Codex (GPT-6.2-Sol) independent source-alignment review
+  - Claude Code (Fable 5.2) packaging and scope review
+  notes: >-
+    Independent source-alignment review checked Challenge definitions and quantifiers against
+    arXiv:2608.25805v1 Eq. 27, 30, 35, 66, and 92, verified the full-rank k = n - 1 and rank-drop
+    (5, 3) boundaries, and verified the AWGN Theorem 2 scope boundary. Authoritative mechanical
+    build, Comparator, Lean kernel, and NanoDa checks are recorded in Palomar's mechanical
+    verification report.
+alignment:
+  namespace: SphericalSoftPacking
+  statements:
+  - source: Zlatanov Conjecture 1 (arXiv:2608.25805v1, Eq. 92), soft-packing limit for n >= 4 and 3 <= k <= n - 1
+    lean: SphericalSoftPacking.zlatanov_conjecture_1
+    module: Challenge
+    status: proved
+    note: >-
+      Proves lim_{t -> +inf} minSoftPackingEnergy (n + k) n t = 4 k (k - 1) for all n >= 4 and
+      3 <= k <= n - 1. The AWGN error-rate equivalence to K*_{n+k, n} is Theorem 2 of Zlatanov v1.
+  - source: Unified orthoplex-bound soft-packing energy limit for all 2 <= k <= n
+    lean: SphericalSoftPacking.orthoplex_soft_packing_limit
+    module: Challenge
+    status: proved
+    note: >-
+      Covers the full orthoplex-bound range 2 <= k <= n by the same upper-bound and converse proof,
+      recovering Zlatanov's endpoints k = 2 (limit 8) and k = n (limit 4 n (n - 1)).
+acknowledgements: Mathlib and the Lean 4 toolchain (Lean, Lake, Comparator, NanoDa, con-ron).
