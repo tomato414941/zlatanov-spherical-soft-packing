@@ -1,0 +1,26 @@
+{
+  "title": "Spherical Soft-Packing Energy in the Orthoplex-Bound Range (Zlatanov Conjecture 1 in Lean 4)",
+  "description": "Machine-checked Lean 4.35.0 formalization proving that for all n >= 1 and 2 <= k <= n, the zero-centered Gaussian soft-packing energy limit of (n + k) unit vectors in R^n equals 4k(k - 1), resolving Conjecture 1 of Zlatanov (arXiv:2608.25805v1) in full generality using only standard Lean axioms.",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "tomato414941"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "formal verification",
+    "spherical codes",
+    "soft-packing energy",
+    "discrete geometry",
+    "Zlatanov conjecture"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://arxiv.org/abs/2608.25805",
+      "relation": "cites",
+      "scheme": "url"
+    }
+  ]
+}
