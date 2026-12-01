@@ -31,10 +31,11 @@ The two compared theorems in `comparator.json` are:
 - `SphericalSoftPacking/Main.lean`: combines the upper bound and converse into `orthoplex_soft_packing_limit` and `zlatanov_conjecture_1`.
 - `comparator.json`: Palomar Comparator configuration.
 - `formalization.yaml`: structured provenance, scope, automation, and review metadata (`version: v0.4`).
+- `PROOF.md`: self-contained mathematical proof note with Lean declaration cross-references.
 
 ## Proof overview
 
-The central difficulty in the intermediate range `3 <= k <= n - 1`, especially in the rank-drop regime `3 <= k <= n - 2` beginning at `(n, k) = (5, 3)`, is that the limiting nonpositive-Gram configuration `u` can have strictly more than `k` balanced components (`s > k`) and a limiting kernel subspace `U_0 <= R^s` of dimension `d < s` that contains no nonzero nonnegative vector on the active subset `I` (Case B).
+See [PROOF.md](PROOF.md) for a self-contained mathematical exposition of the complete proof. The central difficulty in the intermediate range `3 <= k <= n - 1`, especially in the rank-drop regime `3 <= k <= n - 2` beginning at `(n, k) = (5, 3)`, is that the limiting nonpositive-Gram configuration `u` can have strictly more than `k` balanced components (`s > k`) and a limiting kernel subspace `U_0 <= R^s` of dimension `d < s` that contains no nonzero nonnegative vector on the active subset `I` (Case B).
 
 1. Along any sequence `(t_j, C_j)` with bounded energy and `t_j -> +inf`, compactness gives a common subsequence along which `C_j -> u` with `<u_i, u_h> <= 0` (`i != h`) and `exp (t_j <c_i^{(j)}, c_h^{(j)}>) -> L_{ih} >= 0`. The strictly-negative-correlation graph splits `Fin (n + k)` into mutually orthogonal components whose dependent components carry unique strictly positive probability vectors `p_a` with `p_a i <= 1 / 2`.
 2. For any `delta > 0`, define `H_delta(a, b) = log ((M_{ab} + delta) / 4)` where `M_{ab} = sum_{i in V_a, h in V_b} L_{ih}`. For every sign-changing `alpha in U_I`, lifting `w^{(j)} -> sum_a alpha_a p_a` and applying blockwise concavity of `log` using `p_a(i) p_b(h) <= 1 / 4` gives the cross-cut inequality `0 <= sum_{a, b in I} max 0 (alpha a) * max 0 (-alpha b) * H_delta(a, b)`.
